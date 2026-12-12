@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/styles.css">
+<link rel="stylesheet" href="site.css">
 <script src="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/_ds_bundle.js"></script>
 <style>.table th{border-bottom-width:1px}body{--color-divider:color-mix(in srgb, #201e1d 15%, transparent)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}h1,h2{text-wrap:pretty}</style>
 </helmet>
@@ -18,12 +19,12 @@
 <div style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
 <dc-import name="SiteNav" current="audit" hint-size="100%,62px"></dc-import>
 
-<div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<main id="main" tabindex="-1" style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
   <section data-screen-label="Hero" style="padding:clamp(40px,5.5vw,84px) 0 clamp(28px,3.5vw,48px)">
     <h6 style="margin:0 0 clamp(16px,3vw,30px);color:var(--color-accent-700)">The entry engagement</h6>
     <h1 style="font-size:clamp(40px,7.6vw,96px);line-height:0.95;letter-spacing:-0.038em;margin:0 0 24px;max-width:15ch">The Operational Friction Audit</h1>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,48px);align-items:end">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,4vw,48px);align-items:end">
       <p style="font-size:clamp(16px,1.6vw,21px);line-height:1.45;margin:0">A low-risk way to find out where your organisation is losing time, information and money — and what it would take to stop.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-primary" href="Contact.dc.html" style="background:var(--color-accent-700);color:var(--color-bg);padding:14px 20px;font-size:15px">Book an audit conversation</a>
@@ -50,7 +51,7 @@
   <section data-screen-label="Assessment" style="border-top:1px solid var(--color-divider);padding:clamp(40px,5vw,76px) 0">
     <h6 style="margin:0 0 16px;color:var(--color-accent-700)">How each opportunity is assessed</h6>
     <h2 style="font-size:clamp(27px,3.8vw,48px);line-height:1.03;letter-spacing:-0.03em;margin:0 0 clamp(22px,3vw,34px);max-width:22ch">Every finding is scored the same way.</h2>
-    <div style="overflow-x:auto">
+    <div data-scroll-region tabindex="0" role="region" aria-label="Example scoring table" style="overflow-x:auto">
       <table class="table" style="min-width:720px">
         <thead>
           <tr>
@@ -71,7 +72,7 @@
     <div style="background:var(--color-neutral-900);color:var(--color-neutral-100);padding:clamp(26px,3.5vw,48px)">
       <h6 style="margin:0 0 16px;color:var(--color-accent-400)">What you receive</h6>
       <h2 style="font-size:clamp(28px,4.6vw,60px);line-height:1;letter-spacing:-0.035em;margin:0 0 22px;max-width:20ch">A prioritised transformation roadmap.</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;max-width:1000px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:20px;max-width:1000px">
         <p style="flex:1 1 var(--cell-basis,190px);margin:0;font-size:15px;line-height:1.6">A map of how work currently moves through the organisation, including the undocumented parts.</p>
         <p style="flex:1 1 var(--cell-basis,190px);margin:0;font-size:15px;line-height:1.6">A register of friction points, each with an estimate of what it currently costs you.</p>
         <p style="flex:1 1 var(--cell-basis,190px);margin:0;font-size:15px;line-height:1.6">A recommended sequence of interventions, with complexity and expected benefit.</p>
@@ -122,7 +123,7 @@
     </div>
   </section>
 
-</div>
+</main>
 <dc-import name="SiteFooter" hint-size="100%,280px"></dc-import>
 </div>
 

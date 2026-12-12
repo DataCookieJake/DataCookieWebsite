@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/styles.css">
+<link rel="stylesheet" href="site.css">
 <script src="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/_ds_bundle.js"></script>
 <style>body{--color-divider:color-mix(in srgb, #201e1d 15%, transparent)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}h1,h2{text-wrap:pretty}</style>
 </helmet>
@@ -18,7 +19,7 @@
 <div style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
 <dc-import name="SiteNav" current="data" hint-size="100%,62px"></dc-import>
 
-<div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<main id="main" tabindex="-1" style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
   <section data-screen-label="Hero" style="padding:clamp(40px,5.5vw,84px) 0 clamp(28px,3.5vw,48px)">
     <h6 style="margin:0 0 clamp(16px,3vw,30px);color:var(--color-accent-700)">02 — Data &amp; Decision Intelligence</h6>
@@ -55,19 +56,19 @@
   <section data-screen-label="Layers" style="border-top:1px solid var(--color-divider);padding:clamp(40px,5vw,76px) 0">
     <h6 style="margin:0 0 16px;color:var(--color-accent-700)">From source system to decision</h6>
     <div style="border-top:1px solid var(--color-divider)">
-      <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
+      <div data-stack style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
         <h4 style="margin:0">Sources</h4><p style="margin:0;font-size:14.5px;line-height:1.55">Finance, CRM, HR, operational platforms, case systems, forms, spreadsheets and the systems your suppliers make you use.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
+      <div data-stack style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
         <h4 style="margin:0">Pipelines</h4><p style="margin:0;font-size:14.5px;line-height:1.55">ETL/ELT that runs on a schedule, is monitored, and tells somebody when it fails rather than failing silently.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
+      <div data-stack style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
         <h4 style="margin:0">Model</h4><p style="margin:0;font-size:14.5px;line-height:1.55">A warehouse and data model with defined measures, so two reports asking the same question give the same answer.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
+      <div data-stack style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
         <h4 style="margin:0">Quality</h4><p style="margin:0;font-size:14.5px;line-height:1.55">Validation, duplicate detection and exception reporting — because trust in the numbers is the whole asset.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
+      <div data-stack style="display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,2fr);gap:clamp(16px,3vw,40px);padding:22px 0;border-bottom:1px solid var(--color-divider)">
         <h4 style="margin:0">Decisions</h4><p style="margin:0;font-size:14.5px;line-height:1.55">A KPI framework, management dashboards, automated distribution and alerting that reaches the person who can act.</p>
       </div>
     </div>
@@ -108,7 +109,7 @@
     </div>
   </section>
 
-</div>
+</main>
 <dc-import name="SiteFooter" hint-size="100%,280px"></dc-import>
 </div>
 

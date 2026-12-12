@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/styles.css">
+<link rel="stylesheet" href="site.css">
 <script src="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/_ds_bundle.js"></script>
 <style>body{--color-divider:color-mix(in srgb, #201e1d 15%, transparent)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}h1,h2{text-wrap:pretty}</style>
 </helmet>
@@ -18,12 +19,12 @@
 <div style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
 <dc-import name="SiteNav" current="what" hint-size="100%,62px"></dc-import>
 
-<div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<main id="main" tabindex="-1" style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
   <section data-screen-label="Intro" style="padding:clamp(40px,5.5vw,84px) 0 clamp(32px,4vw,56px)">
     <h6 style="margin:0 0 clamp(16px,3vw,30px);color:var(--color-accent-700)">What we do</h6>
     <h1 style="font-size:clamp(36px,6.6vw,84px);line-height:0.97;letter-spacing:-0.035em;margin:0 0 24px;max-width:20ch">The whole transformation, not an isolated technology.</h1>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,56px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,4vw,56px)">
       <p style="font-size:clamp(16px,1.5vw,20px);line-height:1.5;margin:0">We understand how work currently gets done, redesign the processes that are costing more than they should, connect systems and data, automate the repetitive work, give employees intelligent tools and give management clear information about what is actually happening.</p>
       <p style="font-size:15px;line-height:1.6;margin:0;color:var(--color-neutral-800)">Technology should remove administrative burden so people can spend their time on the work that genuinely requires people. That is the whole argument; everything below is how we go about it.</p>
     </div>
@@ -39,7 +40,7 @@
       <div style="background:var(--color-bg);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px"><h6 style="margin:0 0 10px;color:var(--color-neutral-700)">04 Intelligence</h6><p style="margin:0 0 8px;font-family:var(--font-heading);font-weight:800;font-size:19px">Performance updates itself</p><p style="margin:0;font-size:13.5px;color:var(--color-neutral-800)">Volumes, cycle times, backlogs, SLA and cost, current rather than reconstructed.</p></div>
       <div style="background:var(--color-neutral-900);color:var(--color-neutral-100);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px"><h6 style="margin:0 0 10px;color:var(--color-accent-400)">05 Action</h6><p style="margin:0 0 8px;font-family:var(--font-heading);font-weight:800;font-size:19px">Somebody is told</p><p style="margin:0;font-size:13.5px">KPI crosses a threshold → the responsible manager is notified → a task is created → the escalation is tracked.</p></div>
     </div>
-    <div style="border:1px solid var(--color-divider);border-top:0;background:var(--color-surface);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+    <div style="border:1px solid var(--color-divider);border-top:0;background:var(--color-surface);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px">
       <div><h6 style="margin:0 0 8px;color:var(--color-accent-700)">Alongside all of it — AI assistant</h6><p style="margin:0;font-size:14.5px">Employees ask what to do, find the policy that applies and get walked through the process, using approved organisational information.</p></div>
       <p style="margin:0;font-size:14.5px;color:var(--color-neutral-800)">This is what closes the loop between information and action: the organisation notices things on its own, and the people in it are never guessing at the procedure.</p>
     </div>
@@ -49,7 +50,7 @@
     <h6 style="margin:0 0 16px;color:var(--color-accent-700)">Three complementary capabilities</h6>
     <h2 style="font-size:clamp(28px,4vw,50px);line-height:1.03;letter-spacing:-0.03em;margin:0 0 clamp(24px,3.5vw,40px);max-width:24ch">Delivered together, because that is where the value is.</h2>
 
-    <div style="border-top:1px solid var(--color-divider);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)">
+    <div data-stack style="border-top:1px solid var(--color-divider);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)">
       <div>
         <h6 style="margin:0 0 12px;color:var(--color-accent-700)">01</h6>
         <h3 style="margin:0 0 10px;font-size:clamp(21px,2.2vw,30px);letter-spacing:-0.02em">Workflow Engineering</h3>
@@ -61,7 +62,7 @@
       </div>
     </div>
 
-    <div style="border-top:1px solid var(--color-divider);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)">
+    <div data-stack style="border-top:1px solid var(--color-divider);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)">
       <div>
         <h6 style="margin:0 0 12px;color:var(--color-accent-700)">02</h6>
         <h3 style="margin:0 0 10px;font-size:clamp(21px,2.2vw,30px);letter-spacing:-0.02em">Data &amp; Decision Intelligence</h3>
@@ -73,7 +74,7 @@
       </div>
     </div>
 
-    <div style="border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)">
+    <div data-stack style="border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)">
       <div>
         <h6 style="margin:0 0 12px;color:var(--color-accent-700)">03</h6>
         <h3 style="margin:0 0 10px;font-size:clamp(21px,2.2vw,30px);letter-spacing:-0.02em">AI &amp; Knowledge Agents</h3>
@@ -106,7 +107,7 @@
     </div>
   </section>
 
-</div>
+</main>
 <dc-import name="SiteFooter" hint-size="100%,280px"></dc-import>
 </div>
 

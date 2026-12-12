@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/styles.css">
+<link rel="stylesheet" href="site.css">
 <script src="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/_ds_bundle.js"></script>
 <style>body{--color-divider:color-mix(in srgb, #201e1d 15%, transparent)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}h1,h2{text-wrap:pretty}</style>
 </helmet>
@@ -18,7 +19,7 @@
 <div style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
 <dc-import name="SiteNav" current="how" hint-size="100%,62px"></dc-import>
 
-<div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<main id="main" tabindex="-1" style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
   <section data-screen-label="Hero" style="padding:clamp(40px,5.5vw,84px) 0 clamp(28px,3.5vw,48px)">
     <h6 style="margin:0 0 clamp(16px,3vw,30px);color:var(--color-accent-700)">How we work</h6>
@@ -28,37 +29,37 @@
 
   <section data-screen-label="Seven steps" style="border-top:1px solid var(--color-divider);padding:clamp(40px,5vw,72px) 0">
     <div style="border-top:1px solid var(--color-divider)">
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">01</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Understand</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We talk to the people actually doing the work, and to the people accountable for the outcome. Systems, processes, pain points, objectives — and the difference between how the process is documented and how it is performed.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">02</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Diagnose</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We map workflows, systems and data, and identify where time, information and money are being lost. Each opportunity gets a rough size, so the conversation is commercial rather than theoretical.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">03</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Simplify</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We challenge the unnecessary steps and redesign the process before introducing any technology. This is the step most projects skip, and the reason so many of them disappoint.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">04</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Connect</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We integrate systems and create reliable flows of organisational data, so information is entered once and arrives everywhere it is needed.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">05</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Automate</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We automate repetitive, rules-based work and introduce AI where it genuinely helps. Built on platforms your team can understand, with documentation and handover, not a black box only we can maintain.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">06</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Measure</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We create the KPIs, dashboards and alerts that let the organisation see its own performance — including the performance of the things we built.</p>
       </div>
-      <div style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
+      <div data-row3 style="display:grid;grid-template-columns:minmax(0,0.35fr) minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,3vw,40px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--color-divider)">
         <h6 style="margin:0;color:var(--color-accent-700)">07</h6>
         <h3 style="margin:0;font-size:clamp(20px,2.2vw,29px);letter-spacing:-0.025em">Improve</h3>
         <p style="margin:0;font-size:15px;line-height:1.55">We check whether the change did what it promised, then identify the next opportunity. Transformation as a habit rather than an event.</p>
@@ -95,7 +96,7 @@
     </div>
   </section>
 
-</div>
+</main>
 <dc-import name="SiteFooter" hint-size="100%,280px"></dc-import>
 </div>
 

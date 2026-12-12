@@ -1,0 +1,105 @@
+/* Data Cookie — site-wide accessibility and responsive rules.
+   Loaded after the Modernist design-system stylesheet on every page. */
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--color-neutral-900, #201e1d);
+  color: var(--color-bg, #fff) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Visible keyboard focus (WCAG 2.4.7 / 2.4.11) ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-accent-700, #ae1800);
+  outline-offset: 3px;
+}
+.radio input:focus-visible + .dot {
+  outline: 3px solid var(--color-accent-700, #ae1800);
+  outline-offset: 2px;
+}
+#main:focus { outline: none; }
+
+/* ---------- Navigation ---------- */
+.nav [data-nav-links] > a,
+.nav [data-nav-group] > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+[data-nav-toggle] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 44px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-nav-toggle] svg { transition: transform 0.15s ease; }
+[data-nav-toggle][aria-expanded="true"] svg { transform: rotate(180deg); }
+[data-nav-menu] a { min-height: 44px; }
+@media (max-width: 720px) {
+  [data-nav-links] { gap: 0 8px !important; padding-top: 2px !important; }
+  [data-nav-links] a { font-size: 13.5px !important; }
+  [data-nav-toggle] { width: 24px; margin-left: 0; }
+  [data-nav-menu] { left: 0 !important; min-width: min(266px, calc(100vw - 40px)) !important; }
+}
+
+/* ---------- Target size: footer links and radio options (WCAG 2.5.8) ---------- */
+[data-site-footer] a:not(.btn) { padding: 4px 0; }
+label.radio { min-height: 28px; padding: 3px 0; }
+
+/* ---------- Small labels: keep at least 12px ---------- */
+.tag { font-size: 12px !important; }
+
+/* ---------- Horizontally scrolling regions ---------- */
+[data-scroll-region] {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+/* ---------- Responsive layout fixes ---------- */
+/* Label + body rows (Data & Decision Intelligence layers, service rows) */
+@media (max-width: 640px) {
+  [data-stack] { grid-template-columns: minmax(0, 1fr) !important; row-gap: 10px !important; }
+}
+/* Number + heading + body rows (How We Work steps, etc.) */
+@media (max-width: 640px) {
+  [data-row3] {
+    grid-template-columns: 2.25rem minmax(0, 1fr) !important;
+    row-gap: 8px !important;
+  }
+  [data-row3] > :nth-child(3) { grid-column: 2; }
+}
+/* Seven-step sequence on Home: readable cells, scrolls sideways on small screens */
+[data-steps] { grid-template-columns: repeat(7, minmax(120px, 1fr)) !important; }
+[data-steps] > div { padding: 16px 12px !important; }
+[data-steps] > div > p:last-child { font-size: clamp(15px, 1.45vw, 21px) !important; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Small uppercase labels: 12px minimum */
+[data-steps] > div > p:first-child { font-size: 12px !important; }
+.table th { font-size: 12px !important; }
+/* Stand-alone email link on Contact: comfortable target */
+main a[href^="mailto:"] { display: inline-block; padding: 4px 0; }

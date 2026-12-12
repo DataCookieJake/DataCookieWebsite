@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/styles.css">
+<link rel="stylesheet" href="site.css">
 <script src="_ds/modernist-d246100b-6b39-44dc-bce7-5be84bc040d6/_ds_bundle.js"></script>
 <style>body{--color-divider:color-mix(in srgb, #201e1d 15%, transparent)}a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}h1,h2{text-wrap:pretty}</style>
 </helmet>
@@ -18,7 +19,7 @@
 <div style="background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
 <dc-import name="SiteNav" current="workflow" hint-size="100%,62px"></dc-import>
 
-<div style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
+<main id="main" tabindex="-1" style="max-width:1300px;margin:0 auto;padding:0 clamp(20px,4vw,48px)">
 
   <section data-screen-label="Hero" style="padding:clamp(40px,5.5vw,84px) 0 clamp(28px,3.5vw,48px)">
     <h6 style="margin:0 0 clamp(16px,3vw,30px);color:var(--color-accent-700)">01 — Workflow Engineering</h6>
@@ -75,7 +76,7 @@
   </section>
 
   <section data-screen-label="Capabilities" style="border-top:1px solid var(--color-divider);padding:clamp(40px,5vw,76px) 0">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,4vw,48px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,4vw,48px)">
       <div>
         <h6 style="margin:0 0 14px;color:var(--color-accent-700)">Capabilities</h6>
         <h2 style="font-size:clamp(26px,3.4vw,42px);line-height:1.04;letter-spacing:-0.03em;margin:0 0 14px;max-width:18ch">What we actually build</h2>
@@ -115,7 +116,7 @@
     </div>
   </section>
 
-</div>
+</main>
 <dc-import name="SiteFooter" hint-size="100%,280px"></dc-import>
 </div>
 
