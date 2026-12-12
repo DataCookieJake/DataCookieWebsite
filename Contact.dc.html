@@ -52,7 +52,7 @@
   <section data-screen-label="Form" style="border-top:1px solid var(--color-divider);padding:clamp(36px,4.5vw,64px) 0">
     <div style="display:flex;flex-wrap:wrap;--cell-basis:300px;gap:clamp(24px,4vw,64px)">
 
-      <div>
+      <div data-contact-main style="flex:1 1 320px;max-width:560px;min-width:0">
         <h2 style="font-size:clamp(22px,2.4vw,30px);letter-spacing:-0.025em;margin:0 0 20px">Send us a note</h2>
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
           <div role="status" style="border:1px solid var(--color-accent-700);padding:24px">
@@ -98,13 +98,13 @@
         </sc-if>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:0;background:transparent;border:1px solid var(--color-divider);align-self:start">
-        <div style="background:var(--color-bg);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px">
+      <div data-contact-aside style="flex:1 1 280px;max-width:440px;display:flex;flex-direction:column;gap:0;background:transparent;border:1px solid var(--color-divider);align-self:start">
+        <div style="background:var(--color-bg);flex:none;box-shadow:0 0 0 1px var(--color-divider);padding:24px">
           <h6 style="margin:0 0 10px;color:var(--color-accent-700)">Email</h6>
           <a data-umami-event="Email link click" data-umami-event-location="Contact" href="mailto:Jake@datacookie.co.uk" style="font-size:clamp(17px,1.8vw,22px);font-weight:600;font-family:var(--font-heading)">Jake@datacookie.co.uk</a>
           <p style="margin:10px 0 0;font-size:13.5px;color:var(--color-neutral-800)">Straight to a person. Replies within one working day.</p>
         </div>
-        <div style="background:var(--color-bg);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px">
+        <div style="background:var(--color-bg);flex:none;box-shadow:0 0 0 1px var(--color-divider);padding:24px">
           <h6 style="margin:0 0 10px;color:var(--color-accent-700)">What happens next</h6>
           <div style="display:flex;flex-direction:column;gap:9px">
             <p style="margin:0;font-size:14px">A 30-minute conversation about how the work currently happens.</p>
@@ -112,7 +112,7 @@
             <p style="margin:0;font-size:14px">If there is, a short proposal for a Friction Audit.</p>
           </div>
         </div>
-        <div style="background:var(--color-surface);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px">
+        <div style="background:var(--color-surface);flex:none;box-shadow:0 0 0 1px var(--color-divider);padding:24px">
           <h6 style="margin:0 0 10px;color:var(--color-neutral-700)">No obligation</h6>
           <p style="margin:0;font-size:14px;color:var(--color-neutral-800)">If the sensible next step is something we do not do, we will tell you that instead of selling you something adjacent.</p>
         </div>
