@@ -107,3 +107,7 @@ main a[href^="mailto:"] { display: inline-block; padding: 4px 0; }
 /* Contrast (WCAG 1.4.3): accent tags and table headers at 4.5:1 or better */
 .tag-accent, .tag.tag-accent, .tag.tag-outline { color: var(--color-accent-700, #ae1800) !important; border-color: var(--color-accent-700, #ae1800) !important; }
 .table th { color: var(--color-neutral-800, #3a3735) !important; }
+
+/* Heading order (WCAG 1.3.1): sub-headings promoted to h3 keep their h4 look */
+h3[data-as="h4"] { font-size: 20px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
