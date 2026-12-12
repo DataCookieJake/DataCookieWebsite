@@ -103,3 +103,7 @@ label.radio { min-height: 28px; padding: 3px 0; }
 .table th { font-size: 12px !important; }
 /* Stand-alone email link on Contact: comfortable target */
 main a[href^="mailto:"] { display: inline-block; padding: 4px 0; }
+
+/* Contrast (WCAG 1.4.3): accent tags and table headers at 4.5:1 or better */
+.tag-accent, .tag.tag-accent, .tag.tag-outline { color: var(--color-accent-700, #ae1800) !important; border-color: var(--color-accent-700, #ae1800) !important; }
+.table th { color: var(--color-neutral-800, #3a3735) !important; }
