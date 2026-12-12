@@ -23,7 +23,9 @@
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cloud.umami.is">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://datacookie.co.uk/Contact.dc.html#webpage","url":"https://datacookie.co.uk/Contact.dc.html","name":"Book a conversation | Data Cookie","description":"Tell us about one process that takes too long. We reply within one working day.","inLanguage":"en-GB","isPartOf":{"@id":"https://datacookie.co.uk/#website"},"about":{"@id":"https://datacookie.co.uk/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://datacookie.co.uk/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://datacookie.co.uk/Contact.dc.html"}]}]}</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="7db59db1-b9e1-4cce-9960-1b3fa68788c8" data-domains="datacookie.co.uk,www.datacookie.co.uk"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -53,34 +55,45 @@
       <div>
         <h2 style="font-size:clamp(22px,2.4vw,30px);letter-spacing:-0.025em;margin:0 0 20px">Send us a note</h2>
         <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
-          <div style="border:1px solid var(--color-accent-700);padding:24px">
-            <h4 style="margin:0 0 8px;color:var(--color-accent-700)">Thank you — that's with us.</h4>
-            <p style="margin:0;font-size:14.5px">We'll reply within one working day. If it's urgent, email <a href="mailto:Jake@datacookie.co.uk">Jake@datacookie.co.uk</a> directly.</p>
+          <div role="status" style="border:1px solid var(--color-accent-700);padding:24px">
+            <h3 id="dc-thanks" tabindex="-1" style="margin:0 0 8px;font-size:20px;color:var(--color-accent-700)">Thank you — that's with us.</h3>
+            <p style="margin:0;font-size:14.5px">We'll reply within one working day. If it's urgent, email <a data-umami-event="Email link click" data-umami-event-location="Contact" href="mailto:Jake@datacookie.co.uk">Jake@datacookie.co.uk</a> directly.</p>
           </div>
         </sc-if>
         <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
-          <form onSubmit="{{ submit }}" action="https://formspree.io/f/xoevjqaa" method="POST" style="display:flex;flex-direction:column;gap:16px;max-width:520px">
-            <div style="display:flex;flex-wrap:wrap;--cell-basis:200px;gap:16px">
-              <div class="field"><label for="dc-name">Your name</label><input class="input" id="dc-name" name="name" type="text" placeholder="Jane Okafor" required="{{ true }}"></div>
-              <div class="field"><label for="dc-org">Organisation</label><input class="input" id="dc-org" name="org" type="text" placeholder="Northfield Housing"></div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;--cell-basis:200px;gap:16px">
-              <div class="field"><label for="dc-email">Email</label><input class="input" id="dc-email" name="email" type="email" placeholder="jane@organisation.co.uk" required="{{ true }}"></div>
-              <div class="field"><label for="dc-size">Approximate headcount</label><input class="input" id="dc-size" name="size" type="text" placeholder="120"></div>
-            </div>
-            <div class="field">
-              <label>What would you like to talk about?</label>
-              <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
-                <label class="radio"><input type="radio" name="topic" value="audit" defaultChecked="{{ true }}"><span class="dot"></span>An Operational Friction Audit</label>
-                <label class="radio"><input type="radio" name="topic" value="process"><span class="dot"></span>A specific process I want automated</label>
-                <label class="radio"><input type="radio" name="topic" value="data"><span class="dot"></span>Reporting and management information</label>
-                <label class="radio"><input type="radio" name="topic" value="ai"><span class="dot"></span>A knowledge assistant for staff</label>
-                <label class="radio"><input type="radio" name="topic" value="other"><span class="dot"></span>Something else entirely</label>
+          <form data-contact-form onSubmit="{{ submit }}" action="https://formspree.io/f/xoevjqaa" method="POST" sc-camel-no-validate="{{ true }}" style="display:flex;flex-direction:column;gap:16px;max-width:520px">
+            <p style="margin:0;font-size:13px;color:var(--color-neutral-800)">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+            <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" data-form-error style="border:1px solid var(--color-accent-700);background:var(--color-bg);padding:14px 16px;font-size:14.5px">
+                <strong style="color:var(--color-accent-700)">That didn't send.</strong> Please try again in a moment, or email <a data-umami-event="Email link click" data-umami-event-location="Contact" href="mailto:Jake@datacookie.co.uk">Jake@datacookie.co.uk</a> directly.
               </div>
+            </sc-if>
+            <div style="display:flex;flex-wrap:wrap;--cell-basis:200px;gap:16px">
+              <div class="field"><label for="dc-name">Your name <span aria-hidden="true">*</span></label><input class="input" id="dc-name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Jane Okafor" required="{{ true }}" aria-required="true" aria-invalid="{{ nameInvalid }}" aria-describedby="dc-name-err">
+                <p id="dc-name-err" data-field-error style="margin:4px 0 0;font-size:13px;color:var(--color-accent-700)">{{ nameErr }}</p></div>
+              <div class="field"><label for="dc-org">Organisation</label><input class="input" id="dc-org" name="org" type="text" autocomplete="organization" maxlength="160" placeholder="Northfield Housing"></div>
             </div>
-            <div class="field"><label for="dc-detail">A little more detail</label><textarea class="input" id="dc-detail" name="detail" placeholder="The process, who it involves, roughly how often it happens and what makes it painful."></textarea></div>
-            <button class="btn btn-primary" type="submit" style="align-self: flex-start; padding: 14px 20px; font-size: 15px; background-color: #AE1800">Send it over</button>
-            <p style="margin:0;font-size:12px;color:var(--color-neutral-700)">We'll only use these details to reply to you.</p>
+            <div style="display:flex;flex-wrap:wrap;--cell-basis:200px;gap:16px">
+              <div class="field"><label for="dc-email">Email <span aria-hidden="true">*</span></label><input class="input" id="dc-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="jane@organisation.co.uk" required="{{ true }}" aria-required="true" aria-invalid="{{ emailInvalid }}" aria-describedby="dc-email-err">
+                <p id="dc-email-err" data-field-error style="margin:4px 0 0;font-size:13px;color:var(--color-accent-700)">{{ emailErr }}</p></div>
+              <div class="field"><label for="dc-size">Approximate headcount</label><input class="input" id="dc-size" name="headcount" type="text" inputmode="numeric" maxlength="20" placeholder="120"></div>
+            </div>
+            <fieldset style="border:0;margin:0;padding:0;min-width:0">
+              <legend style="padding:0;margin-bottom:4px;font-size:var(--label-size,14px);font-weight:600">What would you like to talk about?</legend>
+              <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
+                <label class="radio"><input type="radio" name="topic" value="Operational Friction Audit" sc-camel-default-checked="{{ true }}"><span class="dot"></span>An Operational Friction Audit</label>
+                <label class="radio"><input type="radio" name="topic" value="A specific process to automate"><span class="dot"></span>A specific process I want automated</label>
+                <label class="radio"><input type="radio" name="topic" value="Reporting and management information"><span class="dot"></span>Reporting and management information</label>
+                <label class="radio"><input type="radio" name="topic" value="A knowledge assistant for staff"><span class="dot"></span>A knowledge assistant for staff</label>
+                <label class="radio"><input type="radio" name="topic" value="Something else"><span class="dot"></span>Something else entirely</label>
+              </div>
+            </fieldset>
+            <div class="field"><label for="dc-detail">A little more detail <span aria-hidden="true">*</span></label><textarea class="input" id="dc-detail" name="message" maxlength="5000" placeholder="The process, who it involves, roughly how often it happens and what makes it painful." required="{{ true }}" aria-required="true" aria-invalid="{{ detailInvalid }}" aria-describedby="dc-detail-err"></textarea>
+              <p id="dc-detail-err" data-field-error style="margin:4px 0 0;font-size:13px;color:var(--color-accent-700)">{{ detailErr }}</p></div>
+            <div class="dc-hp" aria-hidden="true"><label for="dc-hp">Leave this field empty</label><input id="dc-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+            <input type="hidden" name="_subject" value="New enquiry from datacookie.co.uk">
+            <button class="btn btn-primary" type="submit" disabled="{{ sending }}" aria-disabled="{{ sending }}" style="align-self: flex-start; padding: 14px 20px; font-size: 15px; background-color: #AE1800">{{ buttonLabel }}</button>
+            <p style="margin:0;font-size:12.5px;color:var(--color-neutral-800)">We'll only use these details to reply to you. See our <a href="Privacy.dc.html">privacy notice</a>.</p>
           </form>
         </sc-if>
       </div>
@@ -88,7 +101,7 @@
       <div style="display:flex;flex-direction:column;gap:0;background:transparent;border:1px solid var(--color-divider);align-self:start">
         <div style="background:var(--color-bg);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px">
           <h6 style="margin:0 0 10px;color:var(--color-accent-700)">Email</h6>
-          <a href="mailto:Jake@datacookie.co.uk" style="font-size:clamp(17px,1.8vw,22px);font-weight:600;font-family:var(--font-heading)">Jake@datacookie.co.uk</a>
+          <a data-umami-event="Email link click" data-umami-event-location="Contact" href="mailto:Jake@datacookie.co.uk" style="font-size:clamp(17px,1.8vw,22px);font-weight:600;font-family:var(--font-heading)">Jake@datacookie.co.uk</a>
           <p style="margin:10px 0 0;font-size:13.5px;color:var(--color-neutral-800)">Straight to a person. Replies within one working day.</p>
         </div>
         <div style="background:var(--color-bg);flex:1 1 var(--cell-basis,230px);box-shadow:0 0 0 1px var(--color-divider);padding:24px">
@@ -119,28 +132,53 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
 class Component extends DCLogic {
-  state = { sent: false };
+  state = { sent: false, sending: false, failed: false, errors: {} };
+  validate(form) {
+    const v = (n) => (form.elements[n] ? String(form.elements[n].value || '').trim() : '');
+    const errors = {};
+    if (!v('name')) errors.name = 'Please tell us your name.';
+    const email = v('email');
+    if (!email) errors.email = 'Please enter your email address so we can reply.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'That email address doesn\'t look quite right — please check it.';
+    if (v('message').length < 10) errors.message = 'Please add a sentence or two about the process or problem.';
+    return errors;
+  }
   renderVals() {
+    const e = this.state.errors;
     return {
       sent: this.state.sent,
       notSent: !this.state.sent,
-      submit: (e) => {
-        e.preventDefault();
-        const form = e.target;
-        fetch(form.action, {
-          method: "POST",
-          body: new FormData(form),
-          headers: { Accept: "application/json" }
-        })
+      failed: this.state.failed,
+      sending: this.state.sending,
+      buttonLabel: this.state.sending ? 'Sending…' : 'Send it over',
+      nameErr: e.name || '', emailErr: e.email || '', detailErr: e.message || '',
+      nameInvalid: e.name ? 'true' : 'false', emailInvalid: e.email ? 'true' : 'false', detailInvalid: e.message ? 'true' : 'false',
+      submit: (ev) => {
+        ev.preventDefault();
+        if (this.state.sending) return;
+        const form = ev.currentTarget || ev.target;
+        const errors = this.validate(form);
+        this.setState({ errors, failed: false });
+        if (Object.keys(errors).length) {
+          const first = { name: 'dc-name', email: 'dc-email', message: 'dc-detail' }[Object.keys(errors)[0]];
+          setTimeout(() => { const el = document.getElementById(first); if (el) el.focus(); }, 0);
+          return;
+        }
+        const data = new FormData(form);
+        if (String(data.get('_gotcha') || '')) { this.setState({ sent: true }); return; }
+        this.setState({ sending: true });
+        fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
           .then((res) => {
-            if (res.ok) {
-              this.setState({ sent: true });
-            } else {
-              alert("Something went wrong sending your message — please email us directly at Jake@datacookie.co.uk");
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (window.umami && typeof window.umami.track === 'function') {
+              window.umami.track('Contact form sent', { topic: String(data.get('topic') || '') });
             }
+            this.setState({ sent: true, sending: false });
+            const focusThanks = (n) => { const h = document.getElementById('dc-thanks'); if (h) h.focus(); else if (n > 0) setTimeout(() => focusThanks(n - 1), 50); }; focusThanks(10);
           })
           .catch(() => {
-            alert("Something went wrong sending your message — please email us directly at Jake@datacookie.co.uk");
+            this.setState({ sending: false, failed: true });
+            setTimeout(() => { const a = document.querySelector('[data-form-error]'); if (a) a.scrollIntoView({ block: 'center' }); }, 0);
           });
       }
     };

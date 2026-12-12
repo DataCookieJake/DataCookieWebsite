@@ -111,3 +111,10 @@ main a[href^="mailto:"] { display: inline-block; padding: 4px 0; }
 /* Heading order (WCAG 1.3.1): sub-headings promoted to h3 keep their h4 look */
 h3[data-as="h4"] { font-size: 20px; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Contact form: honeypot hidden from people, error states, empty error slots collapse */
+.dc-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+[data-field-error]:empty { display: none; }
+.input[aria-invalid="true"] { border-color: var(--color-accent-700, #ae1800) !important; box-shadow: 0 0 0 1px var(--color-accent-700, #ae1800); }
+button[disabled] { opacity: 0.7; cursor: progress; }
+[data-field-error] { width: 0; min-width: 100%; }
